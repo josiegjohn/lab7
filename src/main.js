@@ -9,91 +9,91 @@ const usColor = "#2b2bb0"
 const data = await d3.csv("data/3party-data.csv")
 
 // 2. DRAW CANVAS  *******************************
-// const margin = {
-//   top: 50,
-//   right: 30,
-//   bottom: 50,
-//   left: 20
-// }
-// const width = 800 - margin.left - margin.right
-// const height = 500 - margin.top - margin.bottom
+ const margin = {
+   top: 50,
+   right: 30,
+   bottom: 50,
+   left: 20
+ }
+ const width = 800 - margin.left - margin.right
+ const height = 500 - margin.top - margin.bottom
 
-// const svg = d3.select("svg")
-//   .attr("width", width + margin.left + margin.right)
-//   .attr("height", height + margin.top + margin.bottom)
+ const svg = d3.select("svg")
+   .attr("width", width + margin.left + margin.right)
+   .attr("height", height + margin.top + margin.bottom)
 
-// const chart = svg.append("g")
-//   .classed("chart", true)
-//   .attr("transform", `translate(${margin.left}, ${margin.top})`)
+ const chart = svg.append("g")
+   .classed("chart", true)
+   .attr("transform", `translate(${margin.left}, ${margin.top})`)
 
 // 3. CREATE X AXIS *******************************
-// const xScale = d3
-//   .scaleBand()
-//   .domain(data.map(d => +d.election))
-//   .range([0, width])
-//   .padding(0.4)
+ const xScale = d3
+   .scaleBand()
+   .domain(data.map(d => +d.election))
+   .range([0, width])
+   .padding(0.4)
 
-// const xAxis = chart
-//   .append("g")
-//   .attr("transform", `translate(0, ${height})`)
-//   .classed("x-axis", true)
-//   .call(d3.axisBottom(xScale))
-//     .append("text")
-//       .attr("text-anchor", "center")
-//       .attr("fill", "black")
-//       .attr("font-size", "1.25em")
-//       .attr("x", (width / 2))
-//       .attr("y", 40)
-//       .text("Election Year")
+ const xAxis = chart
+   .append("g")
+   .attr("transform", `translate(0, ${height})`)
+   .classed("x-axis", true)
+   .call(d3.axisBottom(xScale))
+     .append("text")
+       .attr("text-anchor", "center")
+       .attr("fill", "black")
+       .attr("font-size", "1.25em")
+       .attr("x", (width / 2))
+       .attr("y", 40)
+       .text("Election Year")
 
 // 4. CREATE Y AXIS *******************************
-// const yScale = d3
-//   .scaleLinear()
-//   // .domain([0, d3.max(data, d => +d.p_share_us)])
-//   .domain([0, 20])
-//   .range([height, 0])
+ const yScale = d3
+   .scaleLinear()
+    .domain([0, d3.max(data, d => +d.p_share_us)])
+   .domain([0, 20])
+   .range([height, 0])
 
-// const yAxis = chart
-//   .append("g")
-//   .attr("transform", `translate(0, 0)`)
-//   .classed("y-axis", true)
-//   .call(
-//     d3.axisLeft(yScale)
-//       .tickValues([0, 5, 10, 15, 20])
-//       .tickFormat(d => d % 10 === 0 ? d : "")
-//   )
-//     .append("text")
-//       .attr("text-anchor", "start")
-//       .attr("fill", "black")
-//       .attr("font-size", "1.25em")
-//       .attr("x", -20)
-//       .attr("y", -10)
-//       .text("Percent of popular vote to 3rd Party")
+ const yAxis = chart
+   .append("g")
+   .attr("transform", `translate(0, 0)`)
+   .classed("y-axis", true)
+   .call(
+     d3.axisLeft(yScale)
+       .tickValues([0, 5, 10, 15, 20])
+       .tickFormat(d => d % 10 === 0 ? d : "")
+   )
+     .append("text")
+       .attr("text-anchor", "start")
+       .attr("fill", "black")
+       .attr("font-size", "1.25em")
+       .attr("x", -20)
+       .attr("y", -10)
+       .text("Percent of popular vote to 3rd Party")
 
 // 5. DRAW DATA    *******************************
-// const mdBars = chart.selectAll(".bar")
-//   .data(data)
-//   .join("rect")
-//   .classed("mdBar", true)
-//   .attr("x", d => xScale(+d.election))
-//   .attr("y", d => yScale(+d.p_share_md))
-//   .attr("width", xScale.bandwidth() / 2)
-//   .attr("height", d => height - yScale(+d.p_share_md))
-//   .attr("fill", mdColor)
-//   .attr("opacity", 0.7)
-//   .attr("id", d => `mdBar-${d.election}`)
+ const mdBars = chart.selectAll(".bar")
+   .data(data)
+   .join("rect")
+   .classed("mdBar", true)
+   .attr("x", d => xScale(+d.election))
+   .attr("y", d => yScale(+d.p_share_md))
+   .attr("width", xScale.bandwidth() / 2)
+   .attr("height", d => height - yScale(+d.p_share_md))
+   .attr("fill", mdColor)
+   .attr("opacity", 0.7)
+   .attr("id", d => `mdBar-${d.election}`)
 
-// const usBars = chart.selectAll(".bar2")
-//   .data(data)
-//   .join("rect")
-//   .classed("usBar", true)
-//   .attr("x", d => xScale(+d.election) + xScale.bandwidth() / 2)
-//   .attr("y", d => yScale(+d.p_share_us))
-//   .attr("width", xScale.bandwidth() / 2)
-//   .attr("height", d => height - yScale(+d.p_share_us))
-//   .attr("fill", usColor)
-//   .attr("opacity", 0.7)
-//   .attr("id", d => `usBar-${d.election}`)
+ const usBars = chart.selectAll(".bar2")
+   .data(data)
+   .join("rect")
+   .classed("usBar", true)
+   .attr("x", d => xScale(+d.election) + xScale.bandwidth() / 2)
+   .attr("y", d => yScale(+d.p_share_us))
+   .attr("width", xScale.bandwidth() / 2)
+   .attr("height", d => height - yScale(+d.p_share_us))
+   .attr("fill", usColor)
+   .attr("opacity", 0.7)
+   .attr("id", d => `usBar-${d.election}`)
 
 // 6. ADD INTERACTIVITY  *******************************
 // let tooltipData = null
